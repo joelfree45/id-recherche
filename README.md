@@ -1,6 +1,6 @@
 # ID Recherche
 
-Application Android personnelle pour chercher des produits sur interdiscount.ch : une barre de recherche, l'historique des recherches récentes, et les résultats du site affichés directement dans l'appli.
+Application Android personnelle pour chercher des produits sur interdiscount.ch : une barre de recherche (Google, limitée à interdiscount.ch), l'historique des recherches récentes, et les résultats du site affichés directement dans l'appli.
 
 ## Télécharger
 

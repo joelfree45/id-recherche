@@ -71,8 +71,15 @@ import org.json.JSONArray
 
 const val SITE = "https://www.interdiscount.ch"
 
+/** Recherche Google limitée aux pages françaises d'interdiscount.ch. */
 fun searchUrl(query: String): String =
-    "$SITE/fr/search?search=" + Uri.encode(query.trim())
+    "https://www.google.ch/search?hl=fr&q=" + Uri.encode(query.trim() + " site:interdiscount.ch/fr")
+
+/** Sites qui s'ouvrent dans l'appli (Interdiscount + Google). */
+fun isInAppHost(host: String): Boolean =
+    host.endsWith("interdiscount.ch") ||
+        host == "google.ch" || host.endsWith(".google.ch") ||
+        host == "google.com" || host.endsWith(".google.com")
 
 private val IdRed = Color(0xFFC8102E)
 
@@ -137,8 +144,8 @@ fun SearchApp() {
                     val uri = request?.url ?: return false
                     val host = uri.host ?: ""
                     if (uri.scheme == "http" || uri.scheme == "https") {
-                        // Les pages Interdiscount restent dans l'appli, le reste s'ouvre dans le navigateur.
-                        if (host.endsWith("interdiscount.ch")) return false
+                        // Google et Interdiscount restent dans l'appli, le reste s'ouvre dans le navigateur.
+                        if (isInAppHost(host)) return false
                     }
                     try {
                         context.startActivity(Intent(Intent.ACTION_VIEW, uri))
@@ -290,7 +297,7 @@ fun HomePanel(
         if (recent.isEmpty()) {
             item {
                 Text(
-                    "Tape un produit, une marque ou une référence, puis appuie sur la loupe du clavier.",
+                    "Tape un produit, une marque ou une référence, puis appuie sur la loupe du clavier. La recherche passe par Google, uniquement sur interdiscount.ch.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(24.dp),
                 )
